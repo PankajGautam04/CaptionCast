@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "135067435438",
+    "project_id": "caption-cast",
+    "storage_bucket": "caption-cast.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:135067435438:android:940ae5d59a10cb5db8883f",
+        "android_client_info": {
+          "package_name": "com.pankaj.captioncast"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUlss8bEbLvOtFHy49oVrrTZXhntVfyrU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
