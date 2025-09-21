@@ -174,7 +174,7 @@ class MainActivity : AppCompatActivity() {
             // Use individual translator download - more reliable
             translator.downloadModelIfNeeded(conditions)
                 .addOnSuccessListener {
-                    Log.d("MainActivity", "✅ $langName model ready")
+                    Log.d("MainActivity", "$langName model ready")
                     successfulDownloads.incrementAndGet()
                     completedDownloads.incrementAndGet()
 
@@ -194,7 +194,7 @@ class MainActivity : AppCompatActivity() {
                     translator.close()
                 }
                 .addOnFailureListener { exception ->
-                    Log.e("MainActivity", "❌ Failed $langName: ${exception.message}")
+                    Log.e("MainActivity", "Failed $langName: ${exception.message}")
                     completedDownloads.incrementAndGet()
 
                     val completed = completedDownloads.get()
@@ -239,23 +239,23 @@ class MainActivity : AppCompatActivity() {
 
         translator.downloadModelIfNeeded(conditions)
             .addOnSuccessListener {
-                Log.d("MainActivity", "✅ Chinese model ready, testing translation")
+                Log.d("MainActivity", "Chinese model ready, testing translation")
 
                 // Test translation
                 translator.translate("你好世界")
                     .addOnSuccessListener { translatedText ->
-                        Log.d("MainActivity", "✅ Translation successful: $translatedText")
+                        Log.d("MainActivity", "Translation successful: $translatedText")
                         binding.statusText.text = "Status: Test successful: '$translatedText'"
                         Toast.makeText(this, "Chinese translation works: $translatedText", Toast.LENGTH_LONG).show()
                     }
                     .addOnFailureListener { exception ->
-                        Log.e("MainActivity", "❌ Translation failed: ${exception.message}")
+                        Log.e("MainActivity", "Translation failed: ${exception.message}")
                         binding.statusText.text = "Status: Translation test failed"
                         Toast.makeText(this, "Translation failed: ${exception.localizedMessage}", Toast.LENGTH_SHORT).show()
                     }
             }
             .addOnFailureListener { exception ->
-                Log.e("MainActivity", "❌ Model download failed: ${exception.message}")
+                Log.e("MainActivity", "Model download failed: ${exception.message}")
                 binding.statusText.text = "Status: Model download failed"
                 Toast.makeText(this, "Model download failed: ${exception.localizedMessage}", Toast.LENGTH_SHORT).show()
             }
